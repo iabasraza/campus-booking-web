@@ -1,0 +1,21 @@
+# Command
+$ curl -i -H "x-correlation-id: exam-FA23-BCS-001" http://localhost:3000/api/health
+
+# Response (headers and body)
+HTTP/1.1 200 OK
+x-correlation-id: exam-FA23-BCS-001
+vary: rsc, next-router-state-tree, next-router-prefetch, next-router-segment-prefetch
+content-type: application/json
+Date: Wed, 30 Dec 2026 17:44:08 GMT
+Connection: keep-alive
+Keep-Alive: timeout=5
+Transfer-Encoding: chunked
+
+{"status":"ok","uptime":1.097073208,"timestamp":"2026-12-30T17:44:08.763Z","dependencies":{"api":"up"}}
+
+# Web app log lines (pino) with this correlation id
+{"level":30,"time":"2026-12-30T17:44:08.749Z","correlationId":"exam-FA23-BCS-001","handler":"health","method":"GET","path":"/api/health","msg":"request received"}
+{"level":30,"time":"2026-12-30T17:44:08.764Z","correlationId":"exam-FA23-BCS-001","handler":"health","method":"GET","path":"/api/health","status":200,"durationMs":15,"msg":"request completed"}
+
+# Mock API log line for the same request
+{"time":"2026-12-30T17:44:08.761Z","correlationId":"exam-FA23-BCS-001","method":"GET","path":"/api/v1/resources","status":200,"durationMs":1}

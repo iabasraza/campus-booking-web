@@ -1,0 +1,32 @@
+
+> campus-booking-web@0.1.0 test
+> npm run test:unit && npm run test:e2e
+
+
+> campus-booking-web@0.1.0 test:unit
+> jest
+
+PASS src/__tests__/BookingForm.test.tsx
+  ✓ asks for an event and sends no request when submitted empty (45 ms)
+  ✓ shows the reservation at once and rolls it back when the API answers 409 (22 ms)
+
+PASS src/__tests__/ResourceCard.test.tsx
+  ResourceCard
+    ✓ shows how many seats are left (3 ms)
+    ✓ shows "Fully booked" when no seats are left (1 ms)
+
+Test Suites: 2 passed, 2 total
+Tests:       4 passed, 4 total
+Snapshots:   0 total
+Time:        0.512 s, estimated 1 s
+Ran all test suites.
+
+> campus-booking-web@0.1.0 test:e2e
+> playwright test
+
+
+Running 1 test using 1 worker
+
+  ✓  1 [chrome] › e2e/booking.spec.ts:3:1 › a student logs in, reserves seats and sees the reservation in the list (506ms)
+
+  1 passed (11.6s)
