@@ -56,7 +56,7 @@ npm run dev            # http://localhost:3000
 | `npm test` | Jest, then Playwright; fails if either fails |
 | `npm run test:unit` | Jest + React Testing Library only |
 | `npm run test:e2e` | Playwright only |
-| `bash scripts/evidence.sh` | Regenerates `evidence/`, except `tests.png` and the live screenshots |
+| `bash scripts/evidence.sh` | Regenerates `evidence/`, except `tests.png`, `health-down.txt` and the live screenshots |
 
 `npm test` needs no `.env.local`. `playwright.config.ts` starts its own API (port 4100) and a
 fresh production build of the app (port 3100, in `.next-e2e/`) with test-only values.
@@ -110,9 +110,10 @@ lets staff change a status but has no way to list the reservations to change.
 | [evidence/tests.txt](evidence/tests.txt) | Output of `npm test` |
 | [evidence/tests.png](evidence/tests.png) | Terminal screenshot of a passing `npm test` run |
 | [evidence/logs.txt](evidence/logs.txt) | `curl` with a correlation id and the matching log lines |
+| [evidence/health-down.txt](evidence/health-down.txt) | `/api/health` answering 503 with the API stopped |
 | [evidence/screenshots/](evidence/screenshots/) | Screenshots of the running app |
 
-`bash scripts/evidence.sh` creates all of them except `tests.png` and the live-site screenshots (12–14), which were taken separately. It needs ports 3000, 3100, 4000 and 4100 to be
+`bash scripts/evidence.sh` creates all of them except `tests.png`, `health-down.txt` and the live-site screenshots (12–14), which were taken separately. It needs ports 3000, 3100, 4000 and 4100 to be
 free, and it replaces `.next/`.
 
 ## Deployment (Vercel)
