@@ -1,1 +1,1 @@
-export const student = { name: 'Abbas Raza', regNo: 'REG-NO-HERE' }
+export const student = { name: 'Abbas Raza', regNo: 'FA23-BCS-001' }
