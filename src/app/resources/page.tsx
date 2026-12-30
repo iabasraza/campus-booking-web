@@ -1,7 +1,9 @@
+import { headers } from 'next/headers'
 import Pagination from '@/components/Pagination'
 import ResourceCard from '@/components/ResourceCard'
 import SearchBox from '@/components/SearchBox'
 import { getResources } from '@/lib/api'
+import { logger } from '@/lib/logger'
 
 // SSR: rendered again on every request, so seat counts are always current.
 export const dynamic = 'force-dynamic'
@@ -13,7 +15,13 @@ export default async function ResourcesPage({ searchParams }: Props) {
   const q = typeof params.q === 'string' ? params.q.trim() : ''
   const requested = Number(params.page)
   const page = Number.isInteger(requested) && requested >= 1 ? requested : 1
-  const { data, meta } = await getResources({ page, q })
+
+  // Set by the middleware; logged here and passed on to the API.
+  const correlationId = (await headers()).get('x-correlation-id') ?? ''
+  const log = logger.child({ correlationId })
+  log.info({ method: 'GET', path: '/resources' }, 'request received')
+  const { data, meta } = await getResources({ page, q, correlationId })
+  log.info({ method: 'GET', path: '/resources', total: meta.total }, 'events loaded')
 
   return (
     <div className="flex flex-col gap-6">
