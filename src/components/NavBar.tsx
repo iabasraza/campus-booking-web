@@ -1,10 +1,9 @@
 import Link from 'next/link'
+import UserNav from './UserNav'
 
 const links = [
   { href: '/resources', label: 'Events' },
   { href: '/dashboard', label: 'Dashboard' },
-  { href: '/staff', label: 'Staff' },
-  { href: '/login', label: 'Log in' },
 ]
 
 export default function NavBar() {
@@ -25,6 +24,7 @@ export default function NavBar() {
               </Link>
             </li>
           ))}
+          <UserNav />
         </ul>
       </nav>
     </header>
