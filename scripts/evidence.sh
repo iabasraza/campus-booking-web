@@ -49,10 +49,10 @@ node scripts/render-tests.mjs
 
 echo "2/4 build and start"
 rm -rf .next
-npm run build
 PORT=4000 node mock-api/server.js >"$tmp/api.log" 2>&1 &
 pids+=($!)
 wait_for http://localhost:4000/api/v1/resources
+npm run build # after the API, so the event pages are prerendered
 node node_modules/next/dist/bin/next start -p 3000 >"$tmp/web.log" 2>&1 &
 pids+=($!)
 wait_for http://localhost:3000/login
