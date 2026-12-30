@@ -1,5 +1,9 @@
 # Campus Booking Web
 
+- **Live site:** https://campus-booking-iabasraza.vercel.app
+- **Live health check:** https://campus-booking-iabasraza.vercel.app/api/health
+- **API:** https://campus-booking-api-three.vercel.app/api/v1/resources
+
 Next.js frontend for the Campus Resource Booking Service (CSC337 lab final, variant 1:
 students reserve seats for campus events; a full event answers 409 "No seats left").
 
