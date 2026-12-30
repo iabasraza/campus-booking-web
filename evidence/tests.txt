@@ -7,8 +7,8 @@
 > jest
 
 PASS src/__tests__/BookingForm.test.tsx
-  ✓ asks for an event and sends no request when submitted empty (45 ms)
-  ✓ shows the reservation at once and rolls it back when the API answers 409 (22 ms)
+  ✓ asks for an event and sends no request when submitted empty (44 ms)
+  ✓ shows the reservation at once and rolls it back when the API answers 409 (24 ms)
 
 PASS src/__tests__/ResourceCard.test.tsx
   ResourceCard
@@ -18,7 +18,7 @@ PASS src/__tests__/ResourceCard.test.tsx
 Test Suites: 2 passed, 2 total
 Tests:       4 passed, 4 total
 Snapshots:   0 total
-Time:        0.512 s, estimated 1 s
+Time:        0.514 s, estimated 1 s
 Ran all test suites.
 
 > campus-booking-web@0.1.0 test:e2e
@@ -27,6 +27,6 @@ Ran all test suites.
 
 Running 1 test using 1 worker
 
-  ✓  1 [chrome] › e2e/booking.spec.ts:3:1 › a student logs in, reserves seats and sees the reservation in the list (506ms)
+  ✓  1 [chrome] › e2e/booking.spec.ts:3:1 › a student logs in, reserves seats and sees the reservation in the list (816ms)
 
-  1 passed (11.6s)
+  1 passed (11.8s)
