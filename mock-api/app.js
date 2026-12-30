@@ -158,4 +158,5 @@ app.use((err, req, res, next) => {
   fail(res, status, message)
 })
 
+// server.js listens locally; on Vercel this default export is the entry point.
 export default app
