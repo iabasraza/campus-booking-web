@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Regenerates everything in evidence/ from real runs. Usage: bash scripts/evidence.sh
+# Regenerates evidence/ from real runs, except tests.png and the live screenshots (12-14). Usage: bash scripts/evidence.sh
 set -euo pipefail
 cd "$(dirname "$0")/.."
 
@@ -45,7 +45,6 @@ mkdir -p evidence/screenshots
 
 echo "1/4 npm test"
 FORCE_COLOR=0 npm test 2>&1 | tee evidence/tests.txt
-node scripts/render-tests.mjs
 
 echo "2/4 build and start"
 rm -rf .next
